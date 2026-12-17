@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wakamusic · Discord radio</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/panel.css">
+  <script type="module" src="/panel.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="tab" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M3 9h18M8 5v3m5 7h5m-2.5-2.5v5"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+</svg>
+<header>
+  <div class="brand"><img src="/mark.svg" width="35" height="35" alt="">Wakamusic</div>
+  <span class="deck">Discord radio</span>
+  <span id="status" class="label" role="status">Starting</span>
+</header>
+<main>
+  <div id="notice" role="alert" hidden><span id="message"></span><button aria-label="Dismiss" id="dismiss">×</button></div>
+  <div class="workspace">
+    <section class="music">
+      <div class="art" aria-hidden="true">
+        <div class="label artLabel">STEREO<br>48 kHz</div>
+        <div class="disc"><div class="discFace">
+          <div class="sticker"><strong>W</strong><span class="hole"></span><small>WAKAMUSIC</small></div>
+        </div></div>
+        <div class="spark">✳</div>
+        <div class="meter"><canvas id="meter" width="640" height="70"></canvas></div>
+      </div>
+      <div class="source">
+        <div class="row"><h1>Music source</h1><span class="label" id="signal">No source</span></div>
+        <div class="modes" role="group" aria-label="Source type">
+          <button id="apps" aria-pressed="true">Desktop app</button><button id="tabs" aria-pressed="false">Browser tab</button>
+        </div>
+        <div id="appMode">
+          <p>Play a song in the app, then select it here.</p>
+          <div class="links">
+            <button id="qq" disabled><i class="qq">♪</i>QQ Music</button>
+            <button id="netease" disabled><i class="ne">♫</i>网易云音乐</button>
+          </div>
+          <div class="hint" id="appHint">Only the selected player’s audio is captured.</div>
+        </div>
+        <div id="tabMode" hidden>
+        <div class="links">
+          <a href="https://y.qq.com/" target="_blank" rel="noreferrer"><i class="qq">♪</i> QQ Music <svg class="icon"><use href="#out"/></svg></a>
+          <a href="https://music.163.com/" target="_blank" rel="noreferrer"><i class="ne">♫</i> 网易云音乐 <svg class="icon"><use href="#out"/></svg></a>
+        </div>
+        <button id="choose" class="button black wide" disabled><svg class="icon"><use href="#tab"/></svg><span id="chooseText">Choose music tab</span></button>
+        <div id="captureHelp" class="hint">Select the playing tab with <strong>Share tab audio</strong> on.</div>
+        </div>
+        <div id="selected" class="hint" hidden><span id="selection"></span><button class="under" id="release">Release</button></div>
+      </div>
+    </section>
+    <section class="discord">
+      <div class="row"><h2>Discord</h2><button id="logout" class="under" hidden>Disconnect</button></div>
+      <div id="login">
+        <p>Use a bot so you can talk while the music plays.</p>
+        <div class="guide">
+          <strong>Bot setup</strong>
+          <a class="under" href="https://discord.com/developers/applications" target="_blank" rel="noreferrer">Open Developer Portal <svg class="icon"><use href="#out"/></svg></a>
+          <p>Create your own Discord application. Copy its token from the Bot page, connect below, then choose Add bot to server.</p>
+        </div>
+        <form id="auth" autocomplete="off">
+          <label for="token">Discord bot token</label>
+          <input id="token" type="password" autocomplete="new-password" placeholder="Paste your bot token" maxlength="260" spellcheck="false" required>
+          <label class="check"><input id="save" type="checkbox"> Remember in this computer’s credential store</label>
+          <button type="submit" class="button black wide" id="connect" disabled>Connect bot</button>
+          <button type="button" class="under" id="cancelLogin" hidden>Cancel connection</button>
+        </form>
+        <div class="savedActions"><button class="under" id="saved" disabled>Use saved token</button><button class="under" id="forget" disabled>Forget saved token</button></div>
+      </div>
+      <div id="connected" hidden>
+        <div class="identity"><span class="smallDot"></span><span id="botName"></span></div>
+        <div class="guide">
+          <a id="invite" rel="noreferrer" target="_blank" class="under">Add bot to server <svg class="icon"><use href="#out"/></svg></a>
+          <p id="inviteHint">Authorize the bot to view, connect and speak. Then return here to choose a voice channel.</p>
+        </div>
+        <div class="row"><label for="server">Server</label><button class="under" id="refresh">Refresh</button></div>
+        <select id="server"></select>
+        <label for="channel">Voice channel</label>
+        <select id="channel"></select>
+        <p id="roomHint" class="hint"></p>
+      </div>
+    </section>
+  </div>
+  <section class="mix">
+    <div class="transport"><span id="lamp"></span><div><strong id="session">Off air</strong><div id="instruction">Connect a bot and choose a music source.</div></div></div>
+    <div class="volume"><label for="volume" aria-label="Music volume in Discord"><svg class="icon"><use href="#sound"/></svg></label>
+      <input id="volume" type="range" min="0" max="100" value="65"><output id="level" for="volume">65%</output>
+    </div>
+    <button class="button orange" id="go" disabled><span id="playIcon"></span><span id="goText">Go live</span></button>
+  </section>
+</main>
+<footer><span>Only audio from your chosen player goes to Discord.</span><button class="under" id="help">How it works</button></footer>
+<dialog id="tips">
+  <div class="row"><h2>How it works</h2><button aria-label="Close" id="close">×</button></div>
+  <p>For <b>Desktop app</b>, sign in to QQ Music or 网易云音乐 and play a song. Choose that app here. On Mac, allow Wakamusic to capture system audio if prompted.</p>
+  <p>For <b>Browser tab</b>, open the web player in Chrome or Edge. Choose the tab playing music. Leave <b>Share tab audio</b> checked. The browser asks to share a tab, then Wakamusic stops the video track immediately. Check the meter before you go live. Your microphone stays in Discord.</p>
+  <p>Connect your Discord bot. Only use <b>Add bot to server</b> if it hasn’t already joined. Select a regular voice channel. Everyone there can hear the selected player once you click <b>Go live</b>.</p>
+  <p>Keep Wakamusic and the player open. If you hear the song twice, mute the bot just for yourself in Discord. Stop before navigating the shared tab to another site.</p>
+  <p>Music stays subject to the player’s availability. Only share audio you have permission to broadcast. Closing this page disconnects the bot.</p>
+</dialog>
+</body>
+</html>

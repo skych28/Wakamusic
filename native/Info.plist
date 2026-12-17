@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleIdentifier</key><string>app.wakamusic.discord-radio</string>
+<key>CFBundleExecutable</key><string>Wakamusic</string>
+<key>CFBundleName</key><string>Wakamusic</string>
+<key>CFBundleDisplayName</key><string>Wakamusic</string>
+<key>CFBundleIconFile</key><string>Wakamusic.icns</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.1.0</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>LSMinimumSystemVersion</key><string>14.4</string>
+<key>LSUIElement</key><true/>
+<key>NSAudioCaptureUsageDescription</key><string>Wakamusic needs access to audio from the player you select so you can check its level and stream it to your Discord voice channel when you click Go live.</string>
+</dict>
+</plist>

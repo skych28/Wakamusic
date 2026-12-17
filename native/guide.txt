@@ -1,0 +1,41 @@
+Wakamusic
+QQ Music and NetEase Cloud Music (网易云音乐) to Discord
+
+MAC
+Open Wakamusic from your Applications folder. Keep it outside iCloud Drive.
+The waveform in the menu bar lets you quit. Requires an Apple Silicon Mac
+running macOS 14.4 or later. Chrome or Edge is recommended.
+
+WINDOWS 11 x64
+Extract the whole ZIP to a local folder outside OneDrive. Open Start Wakamusic.cmd.
+Keep the command window open. The Node runtime and audio module are included.
+Open the desktop music app first. Run it and Wakamusic under the same Windows user.
+
+1. Sign in and play a song in QQ Music or 网易云音乐. Under Desktop app,
+   click that player's name. Allow system audio capture if your Mac asks.
+   Wait for Audio detected. Only audio from the selected player is captured.
+   Wakamusic does not need a microphone or your music service password.
+   If the meter stays quiet, turn up the app volume and reselect the player
+   while the song plays. On Mac check System Settings → Privacy & Security →
+   Screen & System Audio Recording, then quit and reopen Wakamusic if needed.
+
+   For web playback, select Browser tab, open one of the music links in
+   Chrome or Edge, play a song and choose the tab that actually plays audio.
+   Enable Share tab audio. Release the tab before browsing somewhere else.
+
+2. In the Discord panel choose Use saved token or enter your existing bot
+   token directly in Wakamusic. Use your own bot token from the Bot page
+   of your Discord developer application. Keep it private. Remember stores
+   it in this computer's credential store. Saved credentials do not transfer
+   between computers. Use Add bot to server after connecting for the first time.
+
+3. Choose the server and a regular voice channel. Click Go live when ready.
+   Everyone there can hear the selected player, including sounds it makes
+   between tracks. Keep this computer awake and leave the player and panel
+   open. Stop disconnects voice and releases audio. Disconnect signs the
+   bot out. Closing Wakamusic's panel also ends the session. Use only one copy
+   of Wakamusic with the bot at a time.
+
+If you hear the song twice, mute the bot just for yourself in Discord.
+Adjust the Wakamusic volume for listeners. Music availability depends on your
+player and account. Only share audio you have permission to stream.
